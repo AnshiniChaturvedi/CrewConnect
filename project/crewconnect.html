@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CrewConnect - Collaborate in Neon</title>
+  <link rel="stylesheet" href="neon-styles.css">
+</head>
+<body>
+  <div id="authBackground" class="auth-background" aria-hidden="true">
+    <video class="background-video" src="video.mp4" autoplay muted loop playsinline></video>
+    <div class="background-overlay"></div>
+  </div>
+
+  <nav id="authNav">
+    <div class="nav-container">
+      <div class="logo">CREWCONNECT</div>
+      <ul class="nav-links">
+        <li><a href="#" data-page="signin">Sign In</a></li>
+        <li><a href="#" data-page="signup">Sign Up</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <nav id="mainNav" style="display: none;">
+    <div class="nav-container">
+      <div class="logo">CREWCONNECT</div>
+      <ul class="nav-links">
+        <li><a href="#" data-page="dashboard">Dashboard</a></li>
+        <li><a href="#" data-page="teamfinder">Team Finder</a></li>
+        <li><a href="#" data-page="createproject">Create Project</a></li>
+        <li><a href="#" data-page="collaboration">Collaboration</a></li>
+        <li><a href="#" data-page="kanban">Kanban</a></li>
+        <li><a href="#" data-page="events">Events</a></li>
+        <li><a href="#" data-page="jointeam">Join Team</a></li>
+        <li><a href="#" data-page="portfolio">Portfolio</a></li>
+        <li><a href="#" data-page="messages">Messages <span id="messageBadge" class="message-badge" style="display: none;">0</span></a></li>
+        <li><a href="#" data-page="leaderboard">Leaderboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div id="signin" class="page active">
+    <div class="auth-container">
+      <div class="auth-box glass-card">
+        <h2 class="glow-text">Sign In</h2>
+        <form id="signinForm">
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="signinEmail" placeholder="your@email.com" required>
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="signinPassword" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Sign In</button>
+        </form>
+        <div class="auth-footer">
+          <a href="#" id="forgotPasswordLink" style="display: block; margin-bottom: 1rem; color: var(--neon-cyan); text-decoration: none;">Forgot Password?</a>
+          Don't have an account? <a href="#" data-page="signup">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="forgotpassword" class="page">
+    <div class="auth-container">
+      <div class="auth-box glass-card">
+        <h2 class="glow-text">Forgot Password</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem; text-align: center;">Enter your email address and we'll send you a link to reset your password.</p>
+        <form id="forgotPasswordForm">
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="forgotPasswordEmail" placeholder="your@email.com" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Reset Link</button>
+        </form>
+        <div class="auth-footer">
+          Remember your password? <a href="#" data-page="signin">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="resetpassword" class="page">
+    <div class="auth-container">
+      <div class="auth-box glass-card">
+        <h2 class="glow-text">Reset Password</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem; text-align: center;">Enter your new password below.</p>
+        <form id="resetPasswordForm">
+          <div class="input-group">
+            <label>New Password</label>
+            <input type="password" id="resetPasswordNew" placeholder="••••••••" required>
+          </div>
+          <div class="input-group">
+            <label>Confirm New Password</label>
+            <input type="password" id="resetPasswordConfirm" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Reset Password</button>
+        </form>
+        <div class="auth-footer">
+          Remember your password? <a href="#" data-page="signin">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="signup" class="page">
+    <div class="auth-container">
+      <div class="auth-box glass-card">
+        <h2 class="glow-text">Sign Up</h2>
+        <form id="signupForm">
+          <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="signupName" placeholder="John Doe" required>
+          </div>
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="signupEmail" placeholder="your@email.com" required>
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="signupPassword" placeholder="••••••••" required>
+          </div>
+          <div class="input-group">
+            <label>Confirm Password</label>
+            <input type="password" id="signupConfirmPassword" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </form>
+        <div class="auth-footer">
+          Already have an account? <a href="#" data-page="signin">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dashboard" class="page">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+        <h1 style="margin: 0;">Welcome to Your Dashboard</h1>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <button class="btn btn-secondary" data-page="portfolio">My Portfolio</button>
+          <button id="logoutBtn" class="btn btn-primary" style="background: linear-gradient(135deg, var(--neon-pink), #ff0066);">Sign Out</button>
+        </div>
+      </div>
+
+      <div id="verificationCard" class="glass-card verification-card" style="display: none;">
+        <div class="verification-card-header">
+          <div>
+            <p class="verification-card-label">Verification email sent to</p>
+            <p id="verificationStatusEmail" class="verification-card-email">you@example.com</p>
+          </div>
+          <span id="verificationStatusBadge" class="badge badge-pink">Pending</span>
+        </div>
+        <p id="verificationStatusMessage" class="verification-card-message">
+          Finish verifying your email to unlock all collaboration features.
+        </p>
+        <button id="verificationResendBtn" class="btn btn-primary verification-card-button" style="display: none;">
+          Resend verification email
+        </button>
+      </div>
+
+      <div class="ai-suggestion">
+        Based on your skills in React and Node.js, we recommend joining the "AI Chatbot Builder" project. Team is looking for frontend developers!
+      </div>
+
+      <div class="grid-3">
+        <div class="glass-card stat-card">
+          <div class="stat-value" id="activeProjectsCount">0</div>
+          <div class="stat-label">Active Projects</div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-value" id="teamMembersCount">0</div>
+          <div class="stat-label">Team Members</div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-value" id="totalPointsCount">0</div>
+          <div class="stat-label">Total Points</div>
+        </div>
+      </div>
+
+      <h2 style="margin-top: 3rem;">Recent Projects</h2>
+      <div id="dashboardProjects" class="grid-2">
+        <div class="glass-card project-card">
+          <h3>AI Task Manager</h3>
+          <p style="color: var(--text-secondary); margin: 1rem 0;">Smart productivity app with ML-powered task prioritization</p>
+          <div>
+            <span class="badge badge-cyan">React</span>
+            <span class="badge badge-pink">Python</span>
+            <span class="badge badge-green">TensorFlow</span>
+          </div>
+          <button class="btn btn-secondary" style="margin-top: 1rem;" data-page="collaboration">Open Project</button>
+        </div>
+
+        <div class="glass-card project-card">
+          <h3>Blockchain Voting System</h3>
+          <p style="color: var(--text-secondary); margin: 1rem 0;">Decentralized voting platform ensuring transparency and security</p>
+          <div>
+            <span class="badge badge-cyan">Solidity</span>
+            <span class="badge badge-pink">Web3</span>
+            <span class="badge badge-green">Next.js</span>
+          </div>
+          <button class="btn btn-secondary" style="margin-top: 1rem;" data-page="collaboration">Open Project</button>
+        </div>
+      </div>
+
+      <h2 style="margin-top: 3rem;">Quick Actions</h2>
+      <div class="grid-3">
+        <div class="glass-card" style="text-align: center; cursor: pointer;" data-page="teamfinder">
+          <h3 style="color: var(--neon-cyan);">Find Teams</h3>
+          <p style="color: var(--text-secondary);">Discover talented developers</p>
+        </div>
+        <div class="glass-card" style="text-align: center; cursor: pointer;" data-page="createproject">
+          <h3 style="color: var(--neon-pink);">New Project</h3>
+          <p style="color: var(--text-secondary);">Start building something amazing</p>
+        </div>
+        <div class="glass-card" style="text-align: center; cursor: pointer;" data-page="events">
+          <h3 style="color: var(--neon-green);">Hackathons</h3>
+          <p style="color: var(--text-secondary);">Join upcoming events</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="teamfinder" class="page">
+    <div class="container">
+      <h1>Team Finder</h1>
+
+      <div class="ai-suggestion">
+        AI Match: We found 5 developers with complementary skills to yours. Top match: Sarah Chen (95% compatibility)
+      </div>
+
+      <div class="input-group" style="max-width: 500px; margin-bottom: 2rem;">
+        <input type="text" placeholder="Search by skills, role, or experience...">
+      </div>
+
+      <div class="grid-2">
+        <div class="glass-card team-card">
+          <h3>Sarah Chen</h3>
+          <p style="color: var(--text-secondary); margin: 0.5rem 0;">Full Stack Developer | 5 years exp</p>
+          <div style="margin: 1rem 0;">
+            <span class="badge badge-cyan">React</span>
+            <span class="badge badge-pink">Node.js</span>
+            <span class="badge badge-green">MongoDB</span>
+            <span class="badge badge-cyan">TypeScript</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-secondary);">Passionate about building scalable web applications. Open to collaborating on innovative projects!</p>
+          <div style="display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-primary" data-connect="Sarah Chen">Connect</button>
+            <button class="btn btn-secondary" data-message="Sarah Chen">Message</button>
+          </div>
+        </div>
+
+        <div class="glass-card team-card">
+          <h3>Marcus Johnson</h3>
+          <p style="color: var(--text-secondary); margin: 0.5rem 0;">UI/UX Designer | 3 years exp</p>
+          <div style="margin: 1rem 0;">
+            <span class="badge badge-pink">Figma</span>
+            <span class="badge badge-green">Adobe XD</span>
+            <span class="badge badge-cyan">Prototyping</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-secondary);">Creating beautiful and intuitive user experiences. Love working with creative teams!</p>
+          <div style="display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-primary" data-connect="Marcus Johnson">Connect</button>
+            <button class="btn btn-secondary" data-message="Marcus Johnson">Message</button>
+          </div>
+        </div>
+
+        <div class="glass-card team-card">
+          <h3>Aisha Patel</h3>
+          <p style="color: var(--text-secondary); margin: 0.5rem 0;">ML Engineer | 4 years exp</p>
+          <div style="margin: 1rem 0;">
+            <span class="badge badge-green">Python</span>
+            <span class="badge badge-pink">TensorFlow</span>
+            <span class="badge badge-cyan">PyTorch</span>
+            <span class="badge badge-green">NLP</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-secondary);">Specializing in natural language processing and computer vision. Always exploring new AI applications!</p>
+          <div style="display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-primary" data-connect="Aisha Patel">Connect</button>
+            <button class="btn btn-secondary" data-message="Aisha Patel">Message</button>
+          </div>
+        </div>
+
+        <div class="glass-card team-card">
+          <h3>David Kim</h3>
+          <p style="color: var(--text-secondary); margin: 0.5rem 0;">DevOps Engineer | 6 years exp</p>
+          <div style="margin: 1rem 0;">
+            <span class="badge badge-cyan">Docker</span>
+            <span class="badge badge-pink">Kubernetes</span>
+            <span class="badge badge-green">AWS</span>
+            <span class="badge badge-cyan">CI/CD</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-secondary);">Infrastructure automation enthusiast. Love optimizing deployment pipelines and cloud architecture!</p>
+          <div style="display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-primary" data-connect="David Kim">Connect</button>
+            <button class="btn btn-secondary" data-message="David Kim">Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="createproject" class="page">
+    <div class="container">
+      <h1>Create New Project</h1>
+
+      <div class="glass-card" style="max-width: 700px; margin: 0 auto;">
+        <form id="projectForm">
+          <div class="input-group">
+            <label>Project Name</label>
+            <input type="text" id="projectName" placeholder="My Awesome Project" required>
+          </div>
+
+          <div class="input-group">
+            <label>Description</label>
+            <textarea id="projectDescription" rows="4" placeholder="Describe your project vision..." required></textarea>
+          </div>
+
+          <div class="input-group">
+            <label>Category</label>
+            <select id="projectCategory" required>
+              <option value="">Select a category</option>
+              <option>Web Development</option>
+              <option>Mobile App</option>
+              <option>AI/ML</option>
+              <option>Blockchain</option>
+              <option>Game Development</option>
+              <option>IoT</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>Tech Stack</label>
+            <input type="text" id="projectTechStack" placeholder="React, Node.js, MongoDB...">
+          </div>
+
+          <div class="input-group">
+            <label>Team Size Needed</label>
+            <input type="number" id="projectTeamSize" min="1" max="20" value="5" required>
+          </div>
+
+          <div class="input-group">
+            <label>Project Duration</label>
+            <select id="projectDuration" required>
+              <option value="">Select duration</option>
+              <option>1-2 weeks</option>
+              <option>1 month</option>
+              <option>2-3 months</option>
+              <option>Long term</option>
+            </select>
+          </div>
+
+          <div class="ai-suggestion" style="margin-top: 1rem;">
+            AI Recommendation: Based on your project description, consider adding these skills to your team: UI/UX Designer, Backend Developer, DevOps Engineer
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">Create Project</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="collaboration" class="page">
+    <div class="container">
+      <h1>Project Collaboration</h1>
+
+      <div class="grid-2" style="margin-bottom: 2rem;">
+        <div class="glass-card">
+          <h3>AI Task Manager</h3>
+          <p style="color: var(--text-secondary);">Team: 5 members | Status: In Progress</p>
+          <div style="margin-top: 1rem;">
+            <span class="badge badge-cyan">React</span>
+            <span class="badge badge-pink">Python</span>
+            <span class="badge badge-green">Active</span>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h3>Quick Stats</h3>
+          <p style="color: var(--text-secondary);">Tasks: 23 | Completed: 12 | Files: 47</p>
+          <button class="btn btn-secondary" style="margin-top: 0.5rem;" data-page="kanban">View Kanban Board</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="glass-card">
+          <h3>Team Chat</h3>
+          <div id="chatMessages" class="chat-messages">
+            <div class="message">
+              <div class="message-user">Alex</div>
+              <div>Hey team! I've pushed the new authentication module.</div>
+            </div>
+            <div class="message">
+              <div class="message-user">Sarah</div>
+              <div>Great work! I'll review the PR this afternoon.</div>
+            </div>
+            <div class="message">
+              <div class="message-user">Mike</div>
+              <div>Can someone help with the API integration?</div>
+            </div>
+          </div>
+
+          <form id="chatForm" class="chat-input-area" style="margin-top: 1rem;">
+            <input type="text" id="chatInput" placeholder="Type your message..." required>
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+        </div>
+
+        <div class="glass-card">
+          <h3>File Sharing</h3>
+          <div class="file-upload-area" onclick="document.getElementById('fileUpload').click()">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">📁</div>
+            <p>Click to upload files</p>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem;">Drag and drop files here</p>
+          </div>
+          <input type="file" id="fileUpload" style="display: none;" multiple>
+
+          <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Recent Files</h4>
+          <div style="background: rgba(10, 15, 31, 0.6); padding: 1rem; border-radius: 8px; margin-bottom: 0.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span>design-mockups.fig</span>
+              <span class="badge badge-pink">2.4 MB</span>
+            </div>
+          </div>
+          <div style="background: rgba(10, 15, 31, 0.6); padding: 1rem; border-radius: 8px; margin-bottom: 0.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span>api-documentation.pdf</span>
+              <span class="badge badge-cyan">1.8 MB</span>
+            </div>
+          </div>
+          <div style="background: rgba(10, 15, 31, 0.6); padding: 1rem; border-radius: 8px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span>project-plan.xlsx</span>
+              <span class="badge badge-green">856 KB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-suggestion" style="margin-top: 2rem;">
+        AI Insight: Your team's velocity has increased by 25% this week. Consider scheduling a sprint review to maintain momentum!
+      </div>
+    </div>
+  </div>
+
+  <div id="kanban" class="page">
+    <div class="container">
+      <h1>Kanban Board</h1>
+
+      <div class="kanban-board">
+        <div class="kanban-column">
+          <h3>To Do</h3>
+          <div class="kanban-card">
+            <h4>Implement User Authentication</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0.5rem 0;">Set up JWT-based auth system</p>
+            <span class="badge badge-cyan">High Priority</span>
+          </div>
+          <div class="kanban-card">
+            <h4>Design Dashboard UI</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0.5rem 0;">Create wireframes and mockups</p>
+            <span class="badge badge-pink">Medium Priority</span>
+          </div>
+          <div class="kanban-card">
+            <h4>Write API Documentation</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0.5rem 0;">Document all endpoints</p>
+            <span class="badge badge-green">Low Priority</span>
+          </div>
+        </div>
+
+        <div class="kanban-column">
+          <h3>In Progress</h3>
+          <div class="kanban-card">
+            <h4>Database Schema Design</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0.5rem 0;">Define tables and relationships</p>
+            <span class="badge badge-cyan">High Priority</span>
+          </div>
+          <div class="kanban-card">
+            <h4>Setup CI/CD Pipeline</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0.5rem 0;">Configure GitHub Actions</p>
+            <span class="badge badge-pink">Medium Priority</span>
+          </div>
+        </div>
+
+        <div class="kanban-column">
+          <h3>Review</h3>
+          <div class="kanban-card">
+            <h4>Frontend Components</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0.5rem 0;">Review PR #42</p>
+            <span class="badge badge-green">Ready for Review</span>
+          </div>
+        </div>
+
+        <div class="kanban-column">
+          <h3>Done</h3>
+          <div class="kanban-card">
+            <h4>Project Setup</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0.5rem 0;">Initialize repo and dependencies</p>
+            <span class="badge badge-green">Completed</span>
+          </div>
+          <div class="kanban-card">
+            <h4>Team Onboarding</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0.5rem 0;">All members added</p>
+            <span class="badge badge-green">Completed</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-suggestion" style="margin-top: 2rem;">
+        AI Suggestion: Tasks in "Review" column are waiting for 2+ days. Consider assigning dedicated reviewers to speed up the process.
+      </div>
+    </div>
+  </div>
+
+  <div id="events" class="page">
+    <div class="container">
+      <h1>Events & Hackathons</h1>
+
+      <div class="ai-suggestion">
+        Recommended for you: "AI Innovation Challenge" matches your skills in machine learning and web development!
+      </div>
+
+      <div class="grid-2">
+        <div class="glass-card event-card">
+          <span class="badge badge-green">Upcoming</span>
+          <h3 style="margin-top: 1rem;">AI Innovation Challenge</h3>
+          <p style="color: var(--text-secondary); margin: 1rem 0;">48-hour hackathon focused on AI-powered solutions for social good</p>
+          <div style="margin: 1rem 0;">
+            <p style="font-size: 0.9rem;"><strong>Date:</strong> Dec 15-17, 2024</p>
+            <p style="font-size: 0.9rem;"><strong>Prize Pool:</strong> $50,000</p>
+            <p style="font-size: 0.9rem;"><strong>Participants:</strong> 500+ registered</p>
+          </div>
+          <div>
+            <span class="badge badge-cyan">AI/ML</span>
+            <span class="badge badge-pink">Web Dev</span>
+          </div>
+          <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Register Now</button>
+        </div>
+
+        <div class="glass-card event-card">
+          <span class="badge badge-green">Upcoming</span>
+          <h3 style="margin-top: 1rem;">Blockchain Summit 2024</h3>
+          <p style="color: var(--text-secondary); margin: 1rem 0;">Build decentralized applications and win amazing prizes</p>
+          <div style="margin: 1rem 0;">
+            <p style="font-size: 0.9rem;"><strong>Date:</strong> Jan 20-22, 2025</p>
+            <p style="font-size: 0.9rem;"><strong>Prize Pool:</strong> $75,000</p>
+            <p style="font-size: 0.9rem;"><strong>Participants:</strong> 300+ registered</p>
+          </div>
+          <div>
+            <span class="badge badge-pink">Blockchain</span>
+            <span class="badge badge-green">Web3</span>
+          </div>
+          <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Register Now</button>
+        </div>
+
+        <div class="glass-card event-card">
+          <span class="badge badge-cyan">In Progress</span>
+          <h3 style="margin-top: 1rem;">Green Tech Hackathon</h3>
+          <p style="color: var(--text-secondary); margin: 1rem 0;">Create sustainable technology solutions for environmental challenges</p>
+          <div style="margin: 1rem 0;">
+            <p style="font-size: 0.9rem;"><strong>Date:</strong> Nov 18-20, 2024</p>
+            <p style="font-size: 0.9rem;"><strong>Prize Pool:</strong> $30,000</p>
+            <p style="font-size: 0.9rem;"><strong>Participants:</strong> 450+ teams</p>
+          </div>
+          <div>
+            <span class="badge badge-green">IoT</span>
+            <span class="badge badge-cyan">Mobile</span>
+          </div>
+          <button class="btn btn-secondary" style="margin-top: 1rem; width: 100%;">View Details</button>
+        </div>
+
+        <div class="glass-card event-card">
+          <span class="badge badge-pink">Past Event</span>
+          <h3 style="margin-top: 1rem;">FinTech Revolution 2024</h3>
+          <p style="color: var(--text-secondary); margin: 1rem 0;">Digital banking and payment solutions hackathon</p>
+          <div style="margin: 1rem 0;">
+            <p style="font-size: 0.9rem;"><strong>Date:</strong> Oct 10-12, 2024</p>
+            <p style="font-size: 0.9rem;"><strong>Winners:</strong> 25 teams</p>
+            <p style="font-size: 0.9rem;"><strong>Projects:</strong> 180 submissions</p>
+          </div>
+          <div>
+            <span class="badge badge-cyan">FinTech</span>
+            <span class="badge badge-pink">API</span>
+          </div>
+          <button class="btn btn-secondary" style="margin-top: 1rem; width: 100%;">View Results</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="jointeam" class="page">
+    <div class="container">
+      <h1>Join a Team</h1>
+
+      <div class="ai-suggestion">
+        Perfect match! "EcoTrack Mobile App" team is looking for someone with your exact skill set. 98% compatibility!
+      </div>
+
+      <div class="input-group" style="max-width: 500px; margin-bottom: 2rem;">
+        <input type="text" placeholder="Search teams by project, skills, or interests...">
+      </div>
+
+      <div class="grid-2">
+        <div class="glass-card team-card">
+          <h3>EcoTrack Mobile App</h3>
+          <p style="color: var(--text-secondary); margin: 0.5rem 0;">Sustainability tracking app for personal carbon footprint</p>
+          <div style="margin: 1rem 0;">
+            <span class="badge badge-cyan">React Native</span>
+            <span class="badge badge-pink">Firebase</span>
+            <span class="badge badge-green">Node.js</span>
+          </div>
+          <p style="font-size: 0.9rem;"><strong>Team Size:</strong> 4/6 members</p>
+          <p style="font-size: 0.9rem;"><strong>Looking for:</strong> Mobile Developer, UI Designer</p>
+          <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-secondary);">We're building an app to help users track and reduce their environmental impact through daily habit tracking and gamification.</p>
+          <div style="display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-primary" data-join="EcoTrack Mobile App" style="flex: 1;">Request to Join</button>
+            <button class="btn btn-secondary" data-message="EcoTrack Team">Message</button>
+          </div>
+        </div>
+
+        <div class="glass-card team-card">
+          <h3>Smart Home Hub</h3>
+          <p style="color: var(--text-secondary); margin: 0.5rem 0;">Unified control system for IoT devices</p>
+          <div style="margin: 1rem 0;">
+            <span class="badge badge-green">Python</span>
+            <span class="badge badge-cyan">IoT</span>
+            <span class="badge badge-pink">React</span>
+          </div>
+          <p style="font-size: 0.9rem;"><strong>Team Size:</strong> 3/5 members</p>
+          <p style="font-size: 0.9rem;"><strong>Looking for:</strong> IoT Engineer, Backend Developer</p>
+          <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-secondary);">Creating a centralized platform to control all smart home devices from different manufacturers through one interface.</p>
+          <div style="display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-primary" data-join="Smart Home Hub" style="flex: 1;">Request to Join</button>
+            <button class="btn btn-secondary" data-message="Smart Home Hub Team">Message</button>
+          </div>
+        </div>
+
+        <div class="glass-card team-card">
+          <h3>Mental Health Chatbot</h3>
+          <p style="color: var(--text-secondary); margin: 0.5rem 0;">AI-powered mental wellness companion</p>
+          <div style="margin: 1rem 0;">
+            <span class="badge badge-pink">Python</span>
+            <span class="badge badge-green">NLP</span>
+            <span class="badge badge-cyan">TensorFlow</span>
+          </div>
+          <p style="font-size: 0.9rem;"><strong>Team Size:</strong> 5/7 members</p>
+          <p style="font-size: 0.9rem;"><strong>Looking for:</strong> ML Engineer, Clinical Advisor</p>
+          <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-secondary);">Developing an empathetic AI chatbot to provide mental health support and resources 24/7.</p>
+          <div style="display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-primary" data-join="Mental Health Chatbot" style="flex: 1;">Request to Join</button>
+            <button class="btn btn-secondary" data-message="Mental Health Chatbot Team">Message</button>
+          </div>
+        </div>
+
+        <div class="glass-card team-card">
+          <h3>DeFi Lending Platform</h3>
+          <p style="color: var(--text-secondary); margin: 0.5rem 0;">Decentralized peer-to-peer lending system</p>
+          <div style="margin: 1rem 0;">
+            <span class="badge badge-cyan">Solidity</span>
+            <span class="badge badge-pink">Web3</span>
+            <span class="badge badge-green">Next.js</span>
+          </div>
+          <p style="font-size: 0.9rem;"><strong>Team Size:</strong> 4/6 members</p>
+          <p style="font-size: 0.9rem;"><strong>Looking for:</strong> Smart Contract Dev, Frontend Dev</p>
+          <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-secondary);">Building a transparent lending protocol on Ethereum with competitive interest rates and no intermediaries.</p>
+          <div style="display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-primary" data-join="DeFi Lending Platform" style="flex: 1;">Request to Join</button>
+            <button class="btn btn-secondary" data-message="DeFi Lending Platform Team">Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="portfolio" class="page">
+    <div class="container">
+      <div class="portfolio-header">
+        <h1>My Portfolio</h1>
+        <button id="editProfileBtn" class="btn btn-secondary">Edit Profile</button>
+      </div>
+
+      <div class="glass-card" style="margin-bottom: 2rem;">
+        <div style="display: flex; gap: 2rem; align-items: flex-start;">
+          <div id="portfolioPhotoContainer" style="flex-shrink: 0;">
+            <img id="portfolioPhoto" src="" alt="Profile Photo" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 2px solid var(--neon-cyan); display: none;">
+            <div id="portfolioPhotoPlaceholder" style="width: 150px; height: 150px; border-radius: 50%; background: var(--bg-secondary); border: 2px dashed var(--border-glow); display: flex; align-items: center; justify-content: center; color: var(--text-secondary); font-size: 0.9rem; text-align: center; padding: 1rem;">
+              No Photo
+            </div>
+          </div>
+          <div style="flex: 1;">
+            <h3 id="portfolioUserName">Add your name</h3>
+            <p id="portfolioUserTitle" class="portfolio-title placeholder-text">Add your role or headline</p>
+            <p id="portfolioUserBio" class="portfolio-bio placeholder-text">Share a short summary about your work and goals.</p>
+            <div id="portfolioSkillBadges" class="portfolio-skills placeholder-text">
+              Add skills to display them here.
+            </div>
+            <div id="portfolioSocialLinks" class="portfolio-social-links" style="margin-top: 1rem;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2>Featured Projects</h2>
+      <div id="portfolioProjects" class="grid-2 portfolio-dynamic">
+        <div class="glass-card placeholder-card">
+          <p class="placeholder-text">No projects yet. Use "Edit Profile" to add your work.</p>
+        </div>
+      </div>
+
+      <h2 style="margin-top: 3rem;">Achievements</h2>
+      <div id="portfolioAchievements" class="grid-3 portfolio-dynamic">
+        <div class="glass-card placeholder-card" style="text-align: center;">
+          <p class="placeholder-text">Showcase awards, milestones, or impact once you add them.</p>
+        </div>
+      </div>
+
+      <div id="editProfilePanel" class="glass-card edit-profile-panel">
+        <div class="edit-panel-header">
+          <h2 style="margin-bottom: 0;">Edit Portfolio</h2>
+          <button type="button" id="closeProfilePanel" aria-label="Close editor">&times;</button>
+        </div>
+        <form id="profileForm">
+          <div class="input-group">
+            <label for="profilePhotoInput">Profile Photo</label>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+              <input type="file" id="profilePhotoInput" accept="image/*" capture="user" style="flex: 1; min-width: 200px;">
+              <button type="button" id="cameraBtn" class="btn btn-secondary" style="white-space: nowrap;">
+                📷 Take Photo
+              </button>
+            </div>
+            <div id="profilePhotoPreview" style="margin-top: 1rem; display: none;">
+              <img id="profilePhotoPreviewImg" src="" alt="Preview" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 2px solid var(--neon-cyan);">
+              <button type="button" id="removePhotoBtn" class="btn btn-secondary" style="margin-top: 0.5rem; padding: 0.5rem 1rem;">Remove Photo</button>
+            </div>
+            <span class="input-hint">Upload from gallery or take a photo with your device camera (JPG, PNG, or GIF - max 5MB)</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="input-group">
+              <label for="profileNameInput">Full Name</label>
+              <input type="text" id="profileNameInput" placeholder="Jane Doe">
+            </div>
+            <div class="input-group">
+              <label for="profileTitleInput">Role / Headline</label>
+              <input type="text" id="profileTitleInput" placeholder="Full Stack Developer">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="profileBioInput">Summary</label>
+            <textarea id="profileBioInput" rows="3" placeholder="What drives your work? What do you build?"></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="input-group">
+              <label for="profileGithubInput">GitHub Profile URL</label>
+              <input type="url" id="profileGithubInput" placeholder="https://github.com/username">
+              <span class="input-hint">Your GitHub profile link</span>
+            </div>
+            <div class="input-group">
+              <label for="profileLinkedinInput">LinkedIn Profile URL</label>
+              <input type="url" id="profileLinkedinInput" placeholder="https://linkedin.com/in/username">
+              <span class="input-hint">Your LinkedIn profile link</span>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="profileSkillsInput">Skills (comma separated)</label>
+            <input type="text" id="profileSkillsInput" placeholder="React, Node.js, UI/UX">
+            <span class="input-hint">Tip: keep 3-6 that define your niche.</span>
+          </div>
+
+          <div class="input-group">
+            <label for="profileProjectsInput">Featured Projects</label>
+            <textarea id="profileProjectsInput" rows="5" placeholder="Project Title | Short description | Tech stack (comma separated) | Role / Outcome"></textarea>
+            <span class="input-hint">One project per line. Use "|" to separate details.</span>
+          </div>
+
+          <div class="input-group">
+            <label for="profileAchievementsInput">Achievements</label>
+            <textarea id="profileAchievementsInput" rows="4" placeholder="🏆 Hackathon Winner - Built an AI productivity copilot"></textarea>
+            <span class="input-hint">One achievement per line. Emojis welcome.</span>
+          </div>
+
+          <div class="edit-panel-actions">
+            <button type="button" id="cancelProfileEdit" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="messages" class="page">
+    <div class="container">
+      <h1>Messages</h1>
+
+      <div class="grid-2" style="margin-top: 2rem;">
+        <div class="glass-card">
+          <h3>Conversations</h3>
+          <div id="conversationsList" class="conversations-list">
+            <p class="placeholder-text" style="text-align: center; padding: 2rem;">No conversations yet. Start messaging from Team Finder!</p>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div id="messageView" style="display: none;">
+            <div class="message-header">
+              <h3 id="messageRecipientName"></h3>
+              <button id="closeMessageView" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Close</button>
+            </div>
+            <div id="messageThread" class="message-thread"></div>
+            <form id="sendMessageForm" class="message-input-form">
+              <div style="display: flex; gap: 0.5rem;">
+                <input type="text" id="messageInput" placeholder="Type your message..." style="flex: 1;" required>
+                <button type="submit" class="btn btn-primary">Send</button>
+              </div>
+            </form>
+          </div>
+          <div id="noMessageSelected" style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+            <p>Select a conversation to view messages</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="messageModal" class="message-modal">
+    <div class="message-modal-content">
+      <div class="message-modal-header">
+        <h2 id="modalRecipientName" style="margin: 0;">Message</h2>
+        <button id="closeMessageModal" class="close-modal-btn">&times;</button>
+      </div>
+      <div id="modalMessageThread" class="message-thread"></div>
+      <form id="modalSendMessageForm" class="message-input-form">
+        <div style="display: flex; gap: 0.5rem;">
+          <input type="text" id="modalMessageInput" placeholder="Type your message..." style="flex: 1; padding: 0.9rem;" required>
+          <button type="submit" class="btn btn-primary">Send</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="leaderboard" class="page">
+    <div class="container">
+      <h1>Global Leaderboard</h1>
+
+      <div class="ai-suggestion">
+        You're ranked #147 globally! Complete 3 more projects to break into the top 100!
+      </div>
+
+      <div class="glass-card" style="margin-bottom: 2rem;">
+        <div class="grid-3">
+          <div class="stat-card">
+            <div class="stat-value">#147</div>
+            <div class="stat-label">Your Global Rank</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">8,542</div>
+            <div class="stat-label">Your Points</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">23</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+        </div>
+      </div>
+
+      <h2>Top Developers</h2>
+
+      <div id="leaderboardList">
+        <div class="leaderboard-item">
+          <div class="rank rank-1">1</div>
+          <div class="user-info">
+            <div class="user-name">Alex Chen</div>
+            <div class="user-specialization">
+              <span class="badge badge-cyan">Full Stack Developer</span>
+            </div>
+            <div class="user-stats">
+              <span class="stat-badge">
+                <strong>127</strong> Projects
+              </span>
+              <span class="stat-badge">
+                <strong>React</strong>, <strong>Node.js</strong>, <strong>TypeScript</strong>
+              </span>
+            </div>
+          </div>
+          <div class="user-points">24,850</div>
+        </div>
+
+        <div class="leaderboard-item">
+          <div class="rank rank-2">2</div>
+          <div class="user-info">
+            <div class="user-name">Sarah Johnson</div>
+            <div class="user-specialization">
+              <span class="badge badge-pink">AI/ML Engineer</span>
+            </div>
+            <div class="user-stats">
+              <span class="stat-badge">
+                <strong>98</strong> Projects
+              </span>
+              <span class="stat-badge">
+                <strong>Python</strong>, <strong>TensorFlow</strong>, <strong>PyTorch</strong>
+              </span>
+            </div>
+          </div>
+          <div class="user-points">23,420</div>
+        </div>
+
+        <div class="leaderboard-item">
+          <div class="rank rank-3">3</div>
+          <div class="user-info">
+            <div class="user-name">Marcus Rodriguez</div>
+            <div class="user-specialization">
+              <span class="badge badge-green">Blockchain Developer</span>
+            </div>
+            <div class="user-stats">
+              <span class="stat-badge">
+                <strong>89</strong> Projects
+              </span>
+              <span class="stat-badge">
+                <strong>Solidity</strong>, <strong>Web3</strong>, <strong>Ethereum</strong>
+              </span>
+            </div>
+          </div>
+          <div class="user-points">21,780</div>
+        </div>
+
+        <div class="leaderboard-item">
+          <div class="rank">4</div>
+          <div class="user-info">
+            <div class="user-name">Emily Watson</div>
+            <div class="user-specialization">
+              <span class="badge badge-pink">UI/UX Designer</span>
+            </div>
+            <div class="user-stats">
+              <span class="stat-badge">
+                <strong>112</strong> Projects
+              </span>
+              <span class="stat-badge">
+                <strong>Figma</strong>, <strong>Adobe XD</strong>, <strong>Prototyping</strong>
+              </span>
+            </div>
+          </div>
+          <div class="user-points">19,650</div>
+        </div>
+
+        <div class="leaderboard-item">
+          <div class="rank">5</div>
+          <div class="user-info">
+            <div class="user-name">David Kim</div>
+            <div class="user-specialization">
+              <span class="badge badge-cyan">DevOps Engineer</span>
+            </div>
+            <div class="user-stats">
+              <span class="stat-badge">
+                <strong>76</strong> Projects
+              </span>
+              <span class="stat-badge">
+                <strong>Docker</strong>, <strong>Kubernetes</strong>, <strong>AWS</strong>
+              </span>
+            </div>
+          </div>
+          <div class="user-points">18,920</div>
+        </div>
+
+        <div class="leaderboard-item">
+          <div class="rank">6</div>
+          <div class="user-info">
+            <div class="user-name">Priya Patel</div>
+            <div class="user-specialization">
+              <span class="badge badge-green">Mobile Developer</span>
+            </div>
+            <div class="user-stats">
+              <span class="stat-badge">
+                <strong>94</strong> Projects
+              </span>
+              <span class="stat-badge">
+                <strong>React Native</strong>, <strong>Flutter</strong>, <strong>iOS</strong>
+              </span>
+            </div>
+          </div>
+          <div class="user-points">17,340</div>
+        </div>
+
+        <div class="leaderboard-item">
+          <div class="rank">7</div>
+          <div class="user-info">
+            <div class="user-name">James Wilson</div>
+            <div class="user-specialization">
+              <span class="badge badge-cyan">Backend Developer</span>
+            </div>
+            <div class="user-stats">
+              <span class="stat-badge">
+                <strong>81</strong> Projects
+              </span>
+              <span class="stat-badge">
+                <strong>Node.js</strong>, <strong>Python</strong>, <strong>PostgreSQL</strong>
+              </span>
+            </div>
+          </div>
+          <div class="user-points">16,580</div>
+        </div>
+
+        <div class="leaderboard-item">
+          <div class="rank">8</div>
+          <div class="user-info">
+            <div class="user-name">Aisha Mohammed</div>
+            <div class="user-specialization">
+              <span class="badge badge-pink">Data Scientist</span>
+            </div>
+            <div class="user-stats">
+              <span class="stat-badge">
+                <strong>69</strong> Projects
+              </span>
+              <span class="stat-badge">
+                <strong>Python</strong>, <strong>R</strong>, <strong>SQL</strong>
+              </span>
+            </div>
+          </div>
+          <div class="user-points">15,920</div>
+        </div>
+
+        <div class="leaderboard-item">
+          <div class="rank">9</div>
+          <div class="user-info">
+            <div class="user-name">Carlos Martinez</div>
+            <div class="user-specialization">
+              <span class="badge badge-green">Game Developer</span>
+            </div>
+            <div class="user-stats">
+              <span class="stat-badge">
+                <strong>72</strong> Projects
+              </span>
+              <span class="stat-badge">
+                <strong>Unity</strong>, <strong>C#</strong>, <strong>Unreal Engine</strong>
+              </span>
+            </div>
+          </div>
+          <div class="user-points">15,240</div>
+        </div>
+
+        <div class="leaderboard-item">
+          <div class="rank">10</div>
+          <div class="user-info">
+            <div class="user-name">Lisa Anderson</div>
+            <div class="user-specialization">
+              <span class="badge badge-cyan">Security Engineer</span>
+            </div>
+            <div class="user-stats">
+              <span class="stat-badge">
+                <strong>65</strong> Projects
+              </span>
+              <span class="stat-badge">
+                <strong>Penetration Testing</strong>, <strong>Cybersecurity</strong>, <strong>Ethical Hacking</strong>
+              </span>
+            </div>
+          </div>
+          <div class="user-points">14,780</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
